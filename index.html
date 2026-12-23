@@ -28,6 +28,25 @@ body{width:100%;overflow-x:hidden}
 .search-form input:focus::placeholder{color:#cdbb91}
 .search-form button{position:absolute;inset-inline-start:0;width:18%;height:100%;opacity:0;border:0;background:transparent;cursor:pointer}
 @media(max-width:600px){.category{border-radius:7px}.search-form input{padding:0 5px}.shop-now,.quality-more{border-radius:18px}}
+
+/* Premium content below the approved hero artwork */
+.lower-world{background:radial-gradient(ellipse at 50% 0%,#2b2110 0%,#100e0a 48%,#080705 100%);color:#f7edda;padding:58px 22px 34px;line-height:1.7;border-top:1px solid #8b692f}
+.lower-inner{width:min(1120px,100%);margin:0 auto}
+.lower-kicker{color:#d8b66b;text-align:center;font:700 11px/1.5 Arial,sans-serif;letter-spacing:3px}
+.lower-title{margin:8px 0 8px;text-align:center;color:#f1d58f;font:700 clamp(25px,4vw,38px)/1.35 Georgia,serif}
+.lower-intro{max-width:680px;margin:0 auto 30px;text-align:center;color:#c9bda5;font:14px/1.9 Arial,sans-serif}
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.journey-card{position:relative;overflow:hidden;min-height:190px;padding:23px 22px;border:1px solid #6f5528;border-radius:15px;background:linear-gradient(145deg,#262015,#14120e 70%);box-shadow:inset 0 1px #ffffff12}
+.journey-card:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #b28a4430;border-radius:50%;inset:auto -48px -65px auto}
+.journey-symbol{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c9a65c;border-radius:50%;color:#f0d18a;font-size:22px;margin-bottom:13px;background:#b78b3518}
+.journey-card h3{margin:0 0 7px;color:#efd28e;font:700 18px/1.5 Arial,sans-serif}
+.journey-card p{margin:0;color:#c8bda8;font:13px/1.85 Arial,sans-serif}
+.lower-note{margin:22px 0 0;padding:15px 18px;border-inline-start:3px solid #c9a65c;border-radius:8px;background:#211a0e;color:#d7c9ac;font:12px/1.9 Arial,sans-serif}
+.lower-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:35px;padding-top:20px;border-top:1px solid #60491f;color:#a99b80;font:12px/1.8 Arial,sans-serif}
+.lower-footer strong{color:#d9b96e;letter-spacing:2px}
+.lower-footer a{color:#e2c47e;text-decoration:none;margin-inline-start:14px}
+@media(max-width:700px){.lower-world{padding:38px 16px 24px}.journey{grid-template-columns:1fr;gap:11px}.journey-card{min-height:0;padding:18px}.journey-symbol{margin-bottom:8px}.lower-footer{justify-content:center;text-align:center}}
+
 </style>
 </head>
 <body>
@@ -44,8 +63,42 @@ body{width:100%;overflow-x:hidden}
 <a class="hotspot category cat-beauty" href="products.html?category=beauty" aria-label="العناية والجمال"></a>
 <a class="hotspot quality-more" href="selection.html" aria-label="اكتشف المزيد عن معايير الاختيار"></a>
 </main>
+
+<section class="lower-world" aria-labelledby="journey-title">
+  <div class="lower-inner">
+    <div class="lower-kicker">THE GOLDEN WORLD EXPERIENCE</div>
+    <h2 class="lower-title" id="journey-title">تسوّق بذكاء... واختر بثقة</h2>
+    <p class="lower-intro">لسنا مجرد واجهة لعرض المنتجات؛ نريد أن نسهّل عليك اكتشاف الخيارات العالمية، وفهم تفاصيلها، والوصول إلى البائع المناسب.</p>
+    <div class="journey">
+      <article class="journey-card">
+        <div class="journey-symbol" aria-hidden="true">⌕</div>
+        <h3>اكتشف ما يناسبك</h3>
+        <p>تصفّح أقسام الإلكترونيات والمنزل والأزياء والجمال، وابحث عن المنتجات التي تهمك.</p>
+      </article>
+      <article class="journey-card">
+        <div class="journey-symbol" aria-hidden="true">◇</div>
+        <h3>اطّلع قبل أن تختار</h3>
+        <p>نحرص على تقديم معلومات واضحة عن العلامة التجارية والبائع ومواصفات المنتج قبل نشره.</p>
+      </article>
+      <article class="journey-card">
+        <div class="journey-symbol" aria-hidden="true">↗</div>
+        <h3>أكمل الشراء لدى البائع</h3>
+        <p>عند توفر رابط معتمد، تنتقل إلى موقع البائع لإتمام الدفع والشحن وفق شروطه.</p>
+      </article>
+    </div>
+    <div class="lower-note">شفافية تهمّك: GOLDEN WORLD منصة لاكتشاف المنتجات. قد نحصل على عمولة من بعض روابط الإحالة بعد تفعيل الشراكات، دون تكلفة إضافية عليك. البيع والدفع والتوصيل تتم لدى البائع الخارجي.</div>
+    <footer class="lower-footer">
+      <strong>GOLDEN WORLD</strong>
+      <span>اختيارات عالمية • معايير واضحة • تجربة أكثر ثقة</span>
+      <span><a href="products.html">المنتجات</a><a href="selection.html">معايير الاختيار</a><a href="contact.html">تواصل معنا</a></span>
+      <span>© <span id="gw-year"></span> GOLDEN WORLD</span>
+    </footer>
+  </div>
+</section>
+
 <script>
 document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();const q=document.getElementById("searchInput").value.trim();location.href="products.html"+(q?"?search="+encodeURIComponent(q):"")});
+document.getElementById("gw-year").textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
