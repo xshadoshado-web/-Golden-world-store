@@ -10,12 +10,42 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#080705}
 body{width:100%;overflow-x:hidden}
+.homepage{position:relative;width:100%;max-width:1600px;margin:0 auto;line-height:0}
 .homepage-design{display:block;width:100%;height:auto;margin:0 auto}
+.hotspot{position:absolute;display:block;z-index:2;border-radius:12px;outline:0;line-height:normal}
+.hotspot:focus-visible{outline:3px solid #f5d37d;outline-offset:2px;background:#e5bd5530}
+.category{top:37.1%;height:18.7%;width:23.8%}
+.cat-electronics{left:1.2%}
+.cat-home{left:25.7%}
+.cat-style{left:50.2%}
+.cat-beauty{left:74.7%}
+.shop-now{left:19.5%;top:27.8%;width:18.5%;height:5.3%;border-radius:30px}
+.quality-more{left:27.5%;top:76%;width:14.5%;height:4.5%;border-radius:30px}
+.search-form{position:absolute;z-index:3;left:2.4%;top:6.1%;width:27.2%;height:4.6%;display:flex;align-items:center}
+.search-form input{width:100%;height:100%;border:1px solid transparent;border-radius:30px;background:transparent;color:#fff;padding:0 14px;font:600 clamp(10px,1.4vw,17px) Arial,sans-serif;outline:none;direction:rtl}
+.search-form input:focus{background:#100d08ed;border-color:#d9ae54;box-shadow:0 0 0 2px #d9ae5433}
+.search-form input::placeholder{color:transparent}
+.search-form input:focus::placeholder{color:#cdbb91}
+.search-form button{position:absolute;inset-inline-start:0;width:18%;height:100%;opacity:0;border:0;background:transparent;cursor:pointer}
+@media(max-width:600px){.category{border-radius:7px}.search-form input{padding:0 5px}.shop-now,.quality-more{border-radius:18px}}
 </style>
 </head>
 <body>
-<main>
-<img class="homepage-design" src="assets/golden-world-homepage.webp" alt="واجهة متجر GOLDEN WORLD المعتمدة بالتصميم الأسود والذهبي، وتشمل الشريط العلوي والكرة الأرضية وعربة التسوق وأقسام المنتجات وشريط الثقة وخطوات اختيار المنتجات والتذييل.">
+<main class="homepage" aria-label="GOLDEN WORLD">
+<img class="homepage-design" src="assets/golden-world-homepage.webp" alt="واجهة متجر GOLDEN WORLD المعتمدة بالتصميم الأسود والذهبي.">
+<form class="search-form" id="searchForm" role="search">
+<input id="searchInput" type="search" aria-label="ابحث عن منتج" placeholder="ابحث عن منتج أو فئة">
+<button type="submit" aria-label="بحث"></button>
+</form>
+<a class="hotspot shop-now" href="products.html" aria-label="تسوق الآن"></a>
+<a class="hotspot category cat-electronics" href="products.html?category=electronics" aria-label="الإلكترونيات"></a>
+<a class="hotspot category cat-home" href="products.html?category=home" aria-label="أدوات المنزل"></a>
+<a class="hotspot category cat-style" href="products.html?category=style" aria-label="الأزياء والإكسسوارات"></a>
+<a class="hotspot category cat-beauty" href="products.html?category=beauty" aria-label="العناية والجمال"></a>
+<a class="hotspot quality-more" href="selection.html" aria-label="اكتشف المزيد عن معايير الاختيار"></a>
 </main>
+<script>
+document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();const q=document.getElementById("searchInput").value.trim();location.href="products.html"+(q?"?search="+encodeURIComponent(q):"")});
+</script>
 </body>
 </html>
